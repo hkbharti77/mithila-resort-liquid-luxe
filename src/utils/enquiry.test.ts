@@ -6,7 +6,7 @@ import {
   buildWhatsAppEnquiryUrl,
   filterGalleryItems,
   type GalleryPhotoItem,
-} from './enquiry';
+} from './enquiry.ts';
 
 test('validateEnquiryForm rejects empty or invalid inputs', () => {
   const result = validateEnquiryForm(
