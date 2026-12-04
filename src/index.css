@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #30101C;
+  --primary-light: #63283E;
+  --secondary: #98546B;
+  --gold: #D8B980;
+  --gold-light: #F0DEB8;
+  --background: #FBF8F3;
+  --porcelain: #F5F0E9;
+  --sand: #E8DED1;
+  --rose: #E8D5D8;
+  --white: #FFFFFF;
+  --text: #19171A;
+  --text-muted: #756A65;
+  --whatsapp: #128C7E;
+
+  --liquid-glass: rgba(255, 255, 255, 0.22);
+  --liquid-glass-strong: rgba(255, 255, 255, 0.78);
+  --liquid-glass-dark: rgba(25, 23, 26, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --gold-border: rgba(216, 185, 128, 0.45);
+  --glass-blur: 28px;
+
+  --shadow-glass: 0 16px 48px rgba(48, 16, 28, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.70);
+  --shadow-glass-dark: 0 20px 52px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(240, 222, 184, 0.35);
+  --shadow-drop: 0 20px 45px rgba(48, 16, 28, 0.14), inset 0 2px 5px rgba(255, 255, 255, 0.75);
+
+  --shadow-clay:
+    12px 16px 32px rgba(82, 55, 43, 0.12),
+    inset 5px 5px 12px rgba(255, 255, 255, 0.85),
+    inset -5px -5px 12px rgba(120, 90, 70, 0.09);
+
+  --shadow-clay-pressed:
+    4px 6px 14px rgba(82, 55, 43, 0.08),
+    inset 4px 4px 10px rgba(120, 90, 70, 0.14),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.75);
+
+  --shadow-clay-icon:
+    6px 8px 18px rgba(82, 55, 43, 0.14),
+    inset 3px 3px 7px rgba(255, 255, 255, 0.90),
+    inset -3px -3px 7px rgba(120, 90, 70, 0.10);
+
+  --radius-glass: 32px;
+  --radius-clay: 32px;
+  --radius-drop: 50%;
+  --radius-button: 100px;
+
+  --font-heading: 'Bodoni Moda', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: 'Cinzel', Georgia, serif;
+
+  --container-width: 1320px;
+  --section-spacing: 120px;
+  --transition: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+/* 1. LIQUID GLASS DESIGN SYSTEM */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-glass);
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+@supports (backdrop-filter: blur(28px)) or (-webkit-backdrop-filter: blur(28px)) {
+  .liquid-glass {
+    background: var(--liquid-glass);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  }
+}
+
+.liquid-glass-strong {
+  background: rgba(251, 248, 243, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-glass);
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+@supports (backdrop-filter: blur(28px)) or (-webkit-backdrop-filter: blur(28px)) {
+  .liquid-glass-strong {
+    background: var(--liquid-glass-strong);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  }
+}
+
+.liquid-glass-dark {
+  background: rgba(25, 23, 26, 0.88);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-glass-dark);
+  border-radius: var(--radius-glass);
+  color: #FBF8F3;
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+@supports (backdrop-filter: blur(28px)) or (-webkit-backdrop-filter: blur(28px)) {
+  .liquid-glass-dark {
+    background: var(--liquid-glass-dark);
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  }
+}
+
+.liquid-glass-gold {
+  background: linear-gradient(135deg, rgba(216, 185, 128, 0.92), rgba(240, 222, 184, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 36px rgba(48, 16, 28, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  color: #30101C;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(48, 16, 28, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.95);
+}
+
+/* 2. DROPMORPHISM DESIGN SYSTEM */
+.drop-surface {
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.28) 65%, rgba(240, 222, 184, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--shadow-drop);
+  border-radius: 50%;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .drop-surface {
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+
+.drop-surface:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 26px 52px rgba(48, 16, 28, 0.18), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+}
+
+.drop-organic {
+  background: radial-gradient(circle at 28% 28%, rgba(255, 255, 255, 0.78), rgba(240, 222, 184, 0.25) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-drop);
+  border-radius: 62% 38% 54% 46% / 48% 58% 42% 52%;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 400ms ease;
+}
+
+.drop-organic:hover {
+  transform: translateY(-5px);
+  border-radius: 48% 52% 44% 56% / 56% 45% 55% 44%;
+}
+
+/* 3. CLAYMORPHISM DESIGN SYSTEM */
+.clay-porcelain {
+  background-color: var(--porcelain);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-sand {
+  background-color: var(--sand);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-rose {
+  background-color: var(--rose);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-gold {
+  background-color: var(--gold-light);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-ivory {
+  background-color: var(--background);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    16px 22px 38px rgba(82, 55, 43, 0.15),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.90),
+    inset -5px -5px 12px rgba(120, 90, 70, 0.10);
+}
+
+.clay-hover:active {
+  transform: translateY(0px);
+  box-shadow: var(--shadow-clay-pressed);
+}
+
+.clay-icon-box {
+  border-radius: 24px;
+  box-shadow: var(--shadow-clay-icon);
+  background: linear-gradient(145deg, #FFFFFF, #F5F0E9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.clay-input {
+  background-color: var(--porcelain);
+  border-radius: 20px;
+  box-shadow:
+    inset 3px 4px 8px rgba(120, 90, 70, 0.12),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.85),
+    0 2px 6px rgba(82, 55, 43, 0.04);
+  border: 1px solid rgba(216, 185, 128, 0.35);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.clay-input:focus {
+  outline: none;
+  border-color: #63283E;
+  box-shadow:
+    inset 2px 3px 6px rgba(120, 90, 70, 0.08),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.95),
+    0 0 0 3px rgba(99, 40, 62, 0.18);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
